@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Deportivo Performance | Tegueste, Canarias</title>
+  <style>
+    /* ── Reset & Variables ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --negro:   #0d0d0d;
+      --gris:    #1a1a1a;
+      --gris2:   #2c2c2c;
+      --naranja: #ff5c00;
+      --naranja2:#ff8533;
+      --blanco:  #f5f5f5;
+      --texto:   #cccccc;
+      --font:    'Segoe UI', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--negro); color: var(--blanco); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gris); }
+    ::-webkit-scrollbar-thumb { background: var(--naranja); border-radius: 3px; }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,92,0,0.3);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      transition: background 0.3s;
+    }
+    .logo {
+      display: flex; align-items: center;
+    }
+    .logo img { height: 52px; width: auto; display: block; }
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      font-size: 0.9rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--texto);
+      position: relative; padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+    nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--naranja);
+      transition: width 0.3s;
+    }
+    nav a:hover { color: var(--blanco); }
+    nav a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--naranja); color: var(--blanco) !important;
+      padding: 0.45rem 1.2rem; border-radius: 4px;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--naranja2) !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 25px; height: 2px; background: var(--blanco); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    #inicio {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0 1.5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(255,92,0,0.15) 0%, rgba(0,0,0,0) 60%),
+        linear-gradient(to bottom, rgba(13,13,13,0.5) 0%, rgba(13,13,13,0.85) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,92,0,0.2);
+      border: 1px solid var(--naranja); color: var(--naranja);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.05;
+      text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 em { color: var(--naranja); font-style: normal; }
+    .hero-content p {
+      font-size: 1.1rem; color: var(--texto);
+      max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--naranja); color: var(--blanco);
+      padding: 0.9rem 2.2rem; border-radius: 4px;
+      font-weight: 700; font-size: 0.95rem; text-transform: uppercase;
+      letter-spacing: 1px; border: 2px solid var(--naranja);
+      cursor: pointer; transition: all 0.3s;
+    }
+    .btn-primary:hover { background: transparent; color: var(--naranja); }
+    .btn-outline {
+      background: transparent; color: var(--blanco);
+      padding: 0.9rem 2.2rem; border-radius: 4px;
+      font-weight: 700; font-size: 0.95rem; text-transform: uppercase;
+      letter-spacing: 1px; border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer; transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--blanco); }
+    .hero-stats {
+      position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 3rem; z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-size: 2rem; font-weight: 900; color: var(--naranja); }
+    .stat span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--texto); }
+    .scroll-hint {
+      position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint span { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--texto); }
+    .scroll-hint::after { content: '↓'; font-size: 1.2rem; color: var(--naranja); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── SECCIONES GENERALES ── */
+    section { padding: 5rem 1.5rem; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--naranja); font-weight: 700; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; text-transform: uppercase;
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-title em { color: var(--naranja); font-style: normal; }
+    .section-sub { color: var(--texto); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .divider { width: 50px; height: 3px; background: var(--naranja); margin: 1.2rem 0; }
+
+    /* ── QUIÉNES SOMOS ── */
+    #nosotros { background: var(--gris); }
+    .nosotros-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      margin-top: 3rem;
+    }
+    .nosotros-img {
+      position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3;
+    }
+    .nosotros-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nosotros-img::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(255,92,0,0.25), transparent);
+    }
+    .nosotros-img::after {
+      content: ''; position: absolute;
+      top: -12px; left: -12px; right: 12px; bottom: 12px;
+      border: 2px solid var(--naranja); border-radius: 8px; z-index: -1;
+    }
+    .valores { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .valor {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--gris2); padding: 1rem 1.2rem; border-radius: 6px;
+      border-left: 3px solid var(--naranja);
+    }
+    .valor-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .valor h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .valor p { font-size: 0.85rem; color: var(--texto); line-height: 1.5; }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--negro); }
+    .servicios-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .servicio-card {
+      background: var(--gris); border-radius: 8px; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .servicio-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(255,92,0,0.2); }
+    .servicio-img { height: 200px; overflow: hidden; position: relative; }
+    .servicio-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .servicio-card:hover .servicio-img img { transform: scale(1.06); }
+    .servicio-img .badge {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--naranja); color: var(--blanco);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 3px;
+    }
+    .servicio-body { padding: 1.4rem; }
+    .servicio-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+    .servicio-body h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; }
+    .servicio-body p { font-size: 0.87rem; color: var(--texto); line-height: 1.6; }
+
+    /* ── HORARIOS ── */
+    #horarios { background: var(--gris); }
+    .horarios-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+    .horario-table { width: 100%; border-collapse: collapse; }
+    .horario-table th, .horario-table td { padding: 0.75rem 1rem; text-align: left; font-size: 0.9rem; }
+    .horario-table thead th { background: var(--naranja); color: var(--blanco); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .horario-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .horario-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+    .horario-table tbody td:last-child { color: var(--naranja); font-weight: 600; }
+    .promo-box {
+      background: linear-gradient(135deg, var(--naranja), var(--naranja2));
+      border-radius: 10px; padding: 2rem; text-align: center;
+    }
+    .promo-box .promo-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .promo-box h3 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .promo-box p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 1.5rem; line-height: 1.6; }
+    .btn-white {
+      background: var(--blanco); color: var(--naranja);
+      padding: 0.8rem 2rem; border-radius: 4px;
+      font-weight: 800; font-size: 0.9rem; text-transform: uppercase;
+      letter-spacing: 1px; border: none; cursor: pointer;
+      display: inline-block; transition: opacity 0.3s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--negro); }
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .contacto-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,92,0,0.12); border: 1px solid rgba(255,92,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .info-item h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--naranja); margin-bottom: 0.3rem; }
+    .info-item p, .info-item a { font-size: 0.95rem; color: var(--texto); line-height: 1.5; }
+    .info-item a:hover { color: var(--blanco); }
+    .whatsapp-btn {
+      display: flex; align-items: center; gap: 0.8rem;
+      background: #25D366; color: var(--blanco);
+      padding: 1rem 1.8rem; border-radius: 6px; font-weight: 700;
+      font-size: 1rem; margin-top: 0.5rem; border: none; cursor: pointer;
+      transition: background 0.3s; width: fit-content; text-decoration: none;
+    }
+    .whatsapp-btn:hover { background: #1ebe5a; }
+    .whatsapp-btn .wa-icon { font-size: 1.4rem; }
+    .mapa-box {
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative; background: var(--gris2);
+      display: flex; flex-direction: column;
+    }
+    .mapa-placeholder {
+      flex: 1; min-height: 300px;
+      background:
+        linear-gradient(rgba(13,13,13,0.6), rgba(13,13,13,0.4)),
+        url('https://images.unsplash.com/photo-1524813686514-a57563d77965?w=800&q=80') center/cover;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.8rem; padding: 2rem; text-align: center;
+    }
+    .mapa-placeholder .pin { font-size: 3rem; }
+    .mapa-placeholder h4 { font-size: 1rem; font-weight: 700; }
+    .mapa-placeholder p { font-size: 0.85rem; color: var(--texto); }
+    .mapa-placeholder a {
+      display: inline-block; margin-top: 0.5rem;
+      background: var(--naranja); color: var(--blanco);
+      padding: 0.6rem 1.4rem; border-radius: 4px; font-weight: 700; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 1px; transition: background 0.3s;
+    }
+    .mapa-placeholder a:hover { background: var(--naranja2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808; border-top: 1px solid rgba(255,92,0,0.2);
+      padding: 3rem 1.5rem 1.5rem;
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem;
+      padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand .logo { margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--texto); line-height: 1.7; max-width: 300px; }
+    .footer-col h5 {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--naranja); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a { font-size: 0.88rem; color: var(--texto); transition: color 0.3s; }
+    .footer-col ul li a:hover { color: var(--blanco); }
+    .footer-bottom {
+      max-width: 1200px; margin: 1.5rem auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: rgba(255,255,255,0.3); flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nosotros-grid, .horarios-wrap, .contacto-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .hero-stats { gap: 1.5rem; }
+      .stat strong { font-size: 1.5rem; }
+      nav { display: none; position: absolute; top: 70px; left: 0; width: 100%;
+            background: var(--negro); flex-direction: column; padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255,92,0,0.2); gap: 1rem; }
+      nav.open { display: flex; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMACIÓN ENTRADA ── */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════ HEADER ════════════════════════════ -->
+<header id="header">
+  <a href="#inicio" class="logo">
+    <img src="logo.png" alt="Centro Deportivo Performance – Per4mance" />
+  </a>
+  <nav id="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#contacto" class="nav-cta">Contáctanos</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ════════════════════════════ HERO ════════════════════════════ -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Tu Centro de Alto Rendimiento en Tegueste</div>
+    <h1>Supera tus <em>límites</em><br>cada día</h1>
+    <p>Entrena con los mejores equipos, los mejores profesionales y una comunidad que te impulsa a dar el máximo. Tu transformación comienza aquí.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary">Empieza ahora</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>+500</strong><span>Miembros activos</span></div>
+    <div class="stat"><strong>10+</strong><span>Años de experiencia</span></div>
+    <div class="stat"><strong>15+</strong><span>Entrenadores expertos</span></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ NOSOTROS ════════════════════════════ -->
+<section id="nosotros">
+  <div class="container">
+    <div class="nosotros-grid fade-in">
+      <div class="nosotros-img">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Instalaciones Centro Deportivo Performance" loading="lazy" />
+      </div>
+      <div>
+        <p class="section-label">Quiénes somos</p>
+        <h2 class="section-title">Más que un gimnasio,<br>una <em>comunidad</em></h2>
+        <div class="divider"></div>
+        <p class="section-sub">En Centro Deportivo Performance llevamos más de una década ayudando a los vecinos de Tegueste y toda Canarias a alcanzar sus metas físicas y deportivas. Contamos con instalaciones de primer nivel, equipamiento de última generación y un equipo de profesionales comprometidos con tu progreso.</p>
+        <p class="section-sub" style="margin-top:1rem;">Creemos que el deporte transforma vidas. Por eso, cada detalle de nuestro centro está pensado para que disfrutes del proceso tanto como del resultado.</p>
+        <div class="valores" style="margin-top:1.8rem;">
+          <div class="valor">
+            <div class="valor-icon">🎯</div>
+            <div><h4>Objetivos personalizados</h4><p>Planes de entrenamiento adaptados a ti, sin importar tu nivel de partida.</p></div>
+          </div>
+          <div class="valor">
+            <div class="valor-icon">👥</div>
+            <div><h4>Ambiente familiar</h4><p>Un espacio inclusivo donde todo el mundo se siente bienvenido y motivado.</p></div>
+          </div>
+          <div class="valor">
+            <div class="valor-icon">🏋️</div>
+            <div><h4>Equipamiento premium</h4><p>Maquinaria actualizada y sala de pesos libre para entrenamientos de alto rendimiento.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ SERVICIOS ════════════════════════════ -->
+<section id="servicios">
+  <div class="container">
+    <div class="fade-in" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-label">Lo que ofrecemos</p>
+      <h2 class="section-title">Nuestros <em>Servicios</em></h2>
+      <div class="divider" style="margin:1rem auto;"></div>
+      <p class="section-sub">Desde musculación hasta clases colectivas, tenemos todo lo que necesitas para alcanzar la mejor versión de ti mismo.</p>
+    </div>
+    <div class="servicios-grid fade-in" style="margin-top:3rem;">
+
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Sala de musculación" loading="lazy" />
+          <span class="badge">Popular</span>
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">🏋️</div>
+          <h3>Sala de Musculación</h3>
+          <p>Más de 500 m² de sala de pesos, máquinas cardio y zona de peso libre con equipamiento profesional de primer nivel.</p>
+        </div>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Clases colectivas" loading="lazy" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">🎶</div>
+          <h3>Clases Colectivas</h3>
+          <p>Zumba, spinning, bodypump, yoga, pilates y mucho más. Más de 30 clases semanales para todos los niveles.</p>
+        </div>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=600&q=80" alt="Entrenamiento personal" loading="lazy" />
+          <span class="badge">Recomendado</span>
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">👤</div>
+          <h3>Entrenamiento Personal</h3>
+          <p>Sesiones 1 a 1 con entrenadores certificados. Plan nutricional y seguimiento continuo de tu progreso.</p>
+        </div>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="CrossFit y funcional" loading="lazy" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">🔥</div>
+          <h3>CrossFit & Funcional</h3>
+          <p>Entrena con alta intensidad en nuestra zona de entrenamiento funcional. WODs diarios para todos los niveles.</p>
+        </div>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80" alt="Nutrición deportiva" loading="lazy" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">🥗</div>
+          <h3>Asesoría Nutricional</h3>
+          <p>Nuestros nutricionistas deportivos diseñan planes alimenticios personalizados que complementan tu entrenamiento.</p>
+        </div>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Artes marciales" loading="lazy" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">🥊</div>
+          <h3>Boxeo & Artes Marciales</h3>
+          <p>Clases de boxeo, kickboxing y defensa personal para adultos y jóvenes. Disciplina, técnica y forma física.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ HORARIOS ════════════════════════════ -->
+<section id="horarios">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Planifica tu entrenamiento</p>
+      <h2 class="section-title">Horarios de <em>Apertura</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="horarios-wrap fade-in">
+      <div>
+        <table class="horario-table">
+          <thead>
+            <tr><th>Día</th><th>Horario</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lunes – Viernes</td><td>07:00 – 22:30</td></tr>
+            <tr><td>Sábado</td><td>08:00 – 20:00</td></tr>
+            <tr><td>Domingo</td><td>09:00 – 14:00</td></tr>
+            <tr><td>Festivos locales</td><td>09:00 – 13:00</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.8rem; color:var(--texto); margin-top:1rem;">* Consulta el horario detallado de clases colectivas en recepción o por WhatsApp.</p>
+      </div>
+      <div class="promo-box">
+        <div class="promo-icon">🎁</div>
+        <h3>Primera semana<br>¡GRATIS!</h3>
+        <p>Prueba todas nuestras instalaciones y clases sin compromiso. Solo tienes que venir y presentarte.</p>
+        <a href="https://wa.me/34600000000?text=Hola,%20quiero%20información%20sobre%20la%20semana%20gratuita%20en%20Centro%20Deportivo%20Performance" class="btn-white" target="_blank" rel="noopener">Reservar ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ CONTACTO ════════════════════════════ -->
+<section id="contacto">
+  <div class="container">
+    <div class="fade-in" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-label">Estamos aquí para ti</p>
+      <h2 class="section-title">¿Dónde <em>Encontrarnos</em>?</h2>
+      <div class="divider" style="margin:1rem auto;"></div>
+    </div>
+    <div class="contacto-grid fade-in">
+      <div class="contacto-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Dirección</h4>
+            <p>Calle Los Pobres nº 79<br>Tegueste, Canarias, España</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <h4>Horario</h4>
+            <p>Lun–Vie: 07:00 – 22:30<br>Sáb: 08:00 – 20:00 · Dom: 09:00 – 14:00</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div>
+            <h4>WhatsApp / Teléfono</h4>
+            <p><a href="tel:+34600000000">+34 600 000 000</a></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:info@centroperformance.es">info@centroperformance.es</a></p>
+          </div>
+        </div>
+        <a
+          href="https://wa.me/34600000000?text=Hola,%20me%20gustaría%20obtener%20información%20sobre%20Centro%20Deportivo%20Performance"
+          class="whatsapp-btn"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="wa-icon">💬</span>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+      <div class="mapa-box">
+        <div class="mapa-placeholder">
+          <div class="pin">📍</div>
+          <h4>Calle Los Pobres nº 79</h4>
+          <p>Tegueste, Canarias, España</p>
+          <a
+            href="https://www.google.com/maps/search/Calle+Los+Pobres+79+Tegueste+Canarias"
+            target="_blank"
+            rel="noopener"
+          >
+            Ver en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:1rem;">
+        <img src="logo.png" alt="Centro Deportivo Performance – Per4mance" style="height:56px; width:auto;" />
+      </div>
+      <p>Tu centro deportivo de referencia en Tegueste, Canarias. Instalaciones de primer nivel, entrenadores expertos y una comunidad que te motiva a superarte cada día.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegación</h5>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="#">C/ Los Pobres nº 79, Tegueste</a></li>
+        <li><a href="tel:+34600000000">+34 600 000 000</a></li>
+        <li><a href="mailto:info@centroperformance.es">info@centroperformance.es</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Centro Deportivo Performance · Tegueste, Canarias</span>
+    <span>Calle Los Pobres nº 79, Tegueste, España</span>
+  </div>
+</footer>
+
+<!-- ════════════════════════════ JS ════════════════════════════ -->
+<script>
+  // Menú móvil
+  function toggleMenu() {
+    document.getElementById('nav').classList.toggle('open');
+  }
+  // Cerrar menú al hacer clic en enlace
+  document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('nav').classList.remove('open');
+  }));
+
+  // Header scroll
+  window.addEventListener('scroll', () => {
+    const h = document.getElementById('header');
+    h.style.background = window.scrollY > 50
+      ? 'rgba(13,13,13,0.98)'
+      : 'rgba(13,13,13,0.92)';
+  });
+
+  // Animación fade-in al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth scroll para links de navegación
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 70;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
